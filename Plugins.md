@@ -5,3 +5,6 @@ Musoq uses conception of schemas and virtual tables. When typing `... from #csv.
 1. Implement `ISchemaTable`. It defines what columns table has.
 2. Implement queryable source by inheriting from `RowSource`.
 3. Implement user defined functions by inheriting from `LibraryBase`
+4. Implement schema by inheriting from `SchemaBase`.
+
+All those tasks are fairly easy and we will implement very easy log source to make sure everything is clear and explained in details.
