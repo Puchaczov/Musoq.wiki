@@ -127,6 +127,9 @@ Further code opens file in read mode and start reading it line by line until `ro
 
 A little explanation is required within the line where `new EntityResolver<FlatFileEntity>(entity, FlatFileHelper.FlatNameToIndexMap, FlatFileHelper.FlatIndexToMethodAccessMap)` code reside. We defined earlier in the helper class how to access column in our source. This is the place where we need to use it. The `EntityResolver<T>` will use this information every time the evaluator will try access some specific column. Make sure your types are identical as in source, it's enforced to use the same type as in helper class. If something will be mistyped, the exception will be thrown.
 
+### Implement schema
+
+Schema logically groups your tables. Good example of it can be the git plugin that contains three tables: `Commits`, `Tags` and `Branches`. All of those are somehow important for the repository and refers to some of it parts. Schema manages to 
 
 
 
