@@ -176,6 +176,19 @@ Schema logically groups tables. Good example of it can be the git plugin that co
         }
     }
 
+We have overriden here three methods. First one is `public override ISchemaTable GetTableByName(string name, string[] parameters)` which returns table metadata based on source name. The second one `public override RowSource GetRowSource(string name, string[] parameters)` do the same but instead of table, it loads the source. The last one is invoked in the constructor and create object that contains custom methods for the schema.
+
+### Copy .dlls to appropriate service directory.
+
+Service will load plugins from the `Plugins` directory in the execution folder. Put directory `FlatFile` with the compiled plugin and all it's dependencies here.
+
+### Edit service .app config file.
+
+Put the probing path in assembly binding section. 
+   
+    <probing privatePath="Plugins/Time" />
+
+That's all. Now you should be able to use your source by putting `from #flatfile.file('path/to/your/file')`.
 
 
 
