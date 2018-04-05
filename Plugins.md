@@ -127,6 +127,17 @@ Further code opens file in read mode and start reading it line by line until `ro
 
 A little explanation is required within the line where `new EntityResolver<FlatFileEntity>(entity, FlatFileHelper.FlatNameToIndexMap, FlatFileHelper.FlatIndexToMethodAccessMap)` code reside. We defined earlier in the helper class how to access column in our source. This is the place where we need to use it. The `EntityResolver<T>` will use this information every time the evaluator will try access some specific column. Make sure your types are identical as in source, it's enforced to use the same type as in helper class. If something will be mistyped, the exception will be thrown.
 
+### Implement user defined functions by inheriting from `LibraryBase`.
+
+You can use custom defined functions by implementing it in class that inherits from `LibraryBase`. Those class contains basic methods that are shared amongs all schemas. By Inheriting from it, you can add own custom methods that are suitable for particular schema. For example, file plugin, would contain method that calculates hash function on currently processed file. It would looks like `select Sha1() from #disk.files('path/to/folder')`. Method Sha1 is vital only for files so that it should be stored inside `#disk` schema. 
+Implementing own function can be splitted to such steps:
+
+* Inherit from `LibraryBase`
+* Implement your methods
+* Annotate your methods with one of available annotation. `BindableMethod` is for casual user defined functions, `AggregateGetMethod` and `AggregateSetMethod` are for custom grouping operators.
+
+and that's all you have to do. For more details, you can look how `LibraryBase` had been implemented. You will easily infer what you should follow in your implementation [LibraryBase.cs](https://github.com/Puchaczov/Musoq/blob/master/Musoq.Plugins/LibraryBase.cs).
+
 ### Implement schema
 
 Schema logically groups tables. Good example of it can be the git plugin that contains three tables: `Commits`, `Tags` and `Branches`. For our case, we will implement flat file schema. This schema will contains only one table called `FlatFileTable` which we have already implemented. When you implement your own schema, you basically, have to return three things. First one is table metadata, second one is row source for that table and the third one is object with custom methods usable for the schema. Let's look how it looks like:
