@@ -129,7 +129,54 @@ A little explanation is required within the line where `new EntityResolver<FlatF
 
 ### Implement schema
 
-Schema logically groups your tables. Good example of it can be the git plugin that contains three tables: `Commits`, `Tags` and `Branches`. All of those are somehow important for the repository and refers to some of it parts. Schema manages to 
+Schema logically groups tables. Good example of it can be the git plugin that contains three tables: `Commits`, `Tags` and `Branches`. For our case, we will implement flat file schema. This schema will contains only one table called `FlatFileTable` which we have already implemented. When you implement your own schema, you basically, have to return three things. First one is table metadata, second one is row source for that table and the third one is object with custom methods usable for the schema. Let's look how it looks like:
+
+    public class FlatFileSchema : SchemaBase
+    {
+        private const string SchemaName = "FlatFile";
+
+        public FlatFileSchema() 
+            : base(SchemaName, CreateLibrary())
+        {
+        }
+
+        public override ISchemaTable GetTableByName(string name, string[] parameters)
+        {
+            switch (name.ToLowerInvariant())
+            {
+                case "file":
+                    return new FlatFileTable();
+            }
+
+            throw new TableNotFoundException(nameof(name));
+        }
+
+        public override RowSource GetRowSource(string name, string[] parameters)
+        {
+            switch (name.ToLowerInvariant())
+            {
+                case "file":
+                    return new FlatFileSource(parameters[0]);
+            }
+
+            throw new SourceNotFoundException(nameof(name));
+        }
+
+        private static MethodsAggregator CreateLibrary()
+        {
+            var methodsManager = new MethodsManager();
+            var propertiesManager = new PropertiesManager();
+
+            var library = new FlatFileLibrary();
+
+            methodsManager.RegisterLibraries(library);
+            propertiesManager.RegisterProperties(library);
+
+            return new MethodsAggregator(methodsManager, propertiesManager);
+        }
+    }
+
+
 
 
 
