@@ -197,7 +197,7 @@ Service will load plugins from the `Plugins` directory in the execution folder. 
 
 Put the probing path in assembly binding section. 
    
-    <probing privatePath="Plugins/Time" />
+    <probing privatePath="Plugins/FlatFile" />
 
 That's all. Now you should be able to use your source by putting `from #flatfile.file('path/to/your/file')`.
 
