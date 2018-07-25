@@ -1,6 +1,27 @@
 ### Important notes to read
 
 1. Column names and methods **are case sensitive**
+2. Keywords are not case sensitive.
+
+### Select and Where clause
+
+### Group by and Having operators
+
+### CTE
+
+### Usefull language specific features
+
+1. Complex object accessing
+2. Like / not like operators
+3. RLike / not rlike operators
+4. Contains operator
+5. In operator
+
+### Set operators
+
+### Joins support
+
+### How do I know what parametrs can I pass to my source?
 
 ### How do I know what columns can I use?
 
