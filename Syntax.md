@@ -1,8 +1,12 @@
+### Important notes to read
+
+1. Column names and methods **are case sensitive**
+
 ### How do I know what columns can I use?
 
 Each plugin can be queried for columns it has by typing `desc #schema.method(...,params)`. Every single plugin supports it out of the box even if it's third party plugin. See example below.
 
-`desc #disk.files('path/to/folder', 'false')` 
+`desc #os.files('path/to/folder', 'false')` 
 
 may shows
 
