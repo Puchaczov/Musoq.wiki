@@ -1,5 +1,7 @@
 ### Important notes to read
 
+I implicitly assumes that you knows basics of SQL. If you're not familiar with it, please read about it for example at [w3schools.com](https://www.w3schools.com/sql/default.asp), then come back here. This description won't be so detailed so you will need to assume some basics from SQL.
+
 1. Column names and methods **are case sensitive**
 2. Keywords are not case sensitive.
 3. **Queries are strongly typed. Types must much.**
@@ -26,10 +28,17 @@ As you can see, set operators both requires the same name. What is not visible h
 
 You can see two types of different `from` form clauses. The first one is `from #a.b(param1, ...)` and the second one is `SomeTableAlias`. The basic usages will often use the first one sytnax, the second one you will use for **Common Table Expressions**. I will describe when and how to use them.
 
-1. While typing a query, you often see syntax like `from #a.b(param1, ...)`. This syntax specify the external data source you will use. The `#a` part indicates a schema name and `b(...)` part is indicator how to instantiate row source that feeds evaluator with the datas. As you noted, source is parametrized which allows to configure what datas you would like to receive. For example, while querying operating system drive, probably you wouldn't want to iterate over whole disc rather that only a set of folders important for you. Parametrization gives that ability to flexibly construct what exactly would you like to query. Narrow down your searches to do it faster.
-2. 
+1. While typing a query, you often see syntax like `from #a.b(param1, ...)`. This syntax specify the external data source you will use. The `#a` part indicates a schema name and `b(...)` part is indicator how to instantiate row source that feeds evaluator with the datas. As you noted, source is parametrized which allows to configure what datas you would like to receive. For example, while querying operating system drive, probably you wouldn't want to iterate over whole disc rather that only a set of folders important for you. Parametrization gives that ability to flexibly construct what exactly would you like to query. Narrow down your searches to do it faster. **This clause must be aliased while using it in connection with join syntax**
+2. Use of Common Table Expressions brings to you new kind of data source that is already preprocessed. By using syntax `with X as ( select * from ... )` you express that the result set of the `select * from ...` query will be accessible with the name `X` which became your brand new data source. You can use multiple table expression with the following syntax:
 
+      with X as (
+        select * from ...
+      ), Y as (
+        select * from where ...
+      )
+      select * from X
 
+This syntax is much more flexible and allows you also to combine previous table expressions each other. Please note that this kind of data source **may not** be aliased in contrast to first one.
 
 ### Group by and Having operators
 
