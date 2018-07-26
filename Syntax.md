@@ -31,14 +31,16 @@ You can see two types of different `from` form clauses. The first one is `from #
 1. While typing a query, you often see syntax like `from #a.b(param1, ...)`. This syntax specify the external data source you will use. The `#a` part indicates a schema name and `b(...)` part is indicator how to instantiate row source that feeds evaluator with the datas. As you noted, source is parametrized which allows to configure what datas you would like to receive. For example, while querying operating system drive, probably you wouldn't want to iterate over whole disc rather that only a set of folders important for you. Parametrization gives that ability to flexibly construct what exactly would you like to query. Narrow down your searches to do it faster. **This clause must be aliased while using it in connection with join syntax**
 2. Use of Common Table Expressions brings to you new kind of data source that is already preprocessed. By using syntax `with X as ( select * from ... )` you express that the result set of the `select * from ...` query will be accessible with the name `X` which became your brand new data source. You can use multiple table expression with the following syntax:
 
-      with X as (
-        select * from ...
+ 
+     `with X as (
+           select * from ...
       ), Y as (
-        select * from where ...
+           select * from ... where ...
       )
-      select * from X
+      select * from X ...`
 
-This syntax is much more flexible and allows you also to combine previous table expressions each other. Please note that this kind of data source **may not** be aliased in contrast to first one.
+
+    This syntax is much more flexible and allows you also to combine table expressions each other. Please note    that this kind of data source **may not** be aliased in contrast to first one.
 
 ### Group by and Having operators
 
@@ -51,6 +53,7 @@ This syntax is much more flexible and allows you also to combine previous table 
 3. RLike / not rlike operators
 4. Contains operator
 5. In operator
+6. Is null / is not null operators
 
 ### Set operators
 
