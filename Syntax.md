@@ -2,11 +2,12 @@
 
 I implicitly assumes that you knows basics of SQL. If you're not familiar with it, please read about it for example at [w3schools.com](https://www.w3schools.com/sql/default.asp), then come back here. This description won't be so detailed so you will need to assume some basics from SQL.
 
-1. Column names and methods **are case sensitive**
-2. Keywords are not case sensitive.
-3. **Queries are strongly typed. Types must much.**
-4. From clause for join syntax **must be aliased**. You must reference specific join table by using this alias.
-5. Every first call of a script will be much slower than consecutive calls. This overhead occurs due to SQL -> C# translation and compilation. 
+1. Until this document is not saying different, you can assume that every feature not listed here repeats SQL behavior.
+2. Column names and methods **are case sensitive**
+3. Keywords are not case sensitive.
+4. **Queries are strongly typed. Types must much.**
+5. From clause for join syntax **must be aliased**. You must reference specific join table by using this alias.
+6. Every first call of a script will be much slower than consecutive calls. This overhead occurs due to SQL -> C# translation and compilation. 
 
 ### Select clause
 
@@ -48,6 +49,12 @@ You can see two types of different `from` form clauses. The first one is `from #
 This clause allows you to filter expressions to get only rows that match conditions. Here, you can use columns `ColumnName`, their properties `ColumnName.Property`, methods SomeMethod(...) and expressions like `3 + 1 + SomeMethod(..)`. You are allowed to use a method result as a parameter of other method unless the type returned by method call match outer method definition. To combine conditions you can use `and` and `or` syntax. 
 
 ### Group by and Having operators
+
+Group by operator allows you to define columns or expressions accord with your rows will be grouped. You can define multiple groups. While grouping, your select clause **should only** contains grouping expressions or column names or aggregation methods. Using non aggregation methods are also allowed. Columns that aren't part of grouping operator are not allowed. 
+
+#### Parent Aggregation
+
+You can compute aggregation for parent groups by placing amount of groups you would like to skip as a parameter of a method. For example, when your query groups by `Country` and `City` and you are summing it's population `Sum(Population)`, then you would like to sum population for overall country at the same time. If so, then you should add also `Sum(1, Population) which will computes the sum only for `Country` without taking account different cities across the country. You can combine this across a single **select** clause.
 
 ### CTE
 
