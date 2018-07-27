@@ -54,7 +54,7 @@ Group by operator allows you to define columns or expressions accord with your r
 
 #### Parent Aggregation
 
-You can compute aggregation for parent groups by placing amount of groups you would like to skip as a parameter of a method. For example, when your query groups by `Country` and `City` and you are summing it's population `Sum(Population)`, then you would like to sum population for overall country at the same time. If so, then you should add also `Sum(1, Population) which will computes the sum only for `Country` without taking account different cities across the country. You can combine this across a single **select** clause.
+You can compute aggregation for parent groups by placing amount of groups you would like to skip as a parameter of a method. For example, when your query groups by `Country` and `City` and you are summing it's population `Sum(Population)`, then you would like to sum population for overall country at the same time. If so, then you should add also `Sum(1, Population)` which will computes the sum only for `Country` without taking account different cities across the country. You can combine this across a single **select** clause.
 
 ### CTE
 
