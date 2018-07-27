@@ -6,8 +6,9 @@ I implicitly assumes that you knows basics of SQL. If you're not familiar with i
 2. Keywords are not case sensitive.
 3. **Queries are strongly typed. Types must much.**
 4. From clause for join syntax **must be aliased**. You must reference specific join table by using this alias.
+5. Every first call of a script will be much slower than consecutive calls. This overhead occurs due to SQL -> C# translation and compilation. 
 
-### Select and Where clause
+### Select clause
 
 Select statement gets datas from specific source. As a part of select query, you can use `ColumnName`, `ComplexColumn.Property` and also `SomeMethod(...)`. Returning columns or expressions must be aliased when used with set operators or are part of common table expressions. For example:
 
@@ -41,6 +42,10 @@ You can see two types of different `from` form clauses. The first one is `from #
 
 
     This syntax is much more flexible and allows you also to combine table expressions each other. Please note    that this kind of data source **may not** be aliased in contrast to first one.
+
+### Where clause
+
+This clause allows you to filter expressions to get only rows that match conditions. Here, you can use columns `ColumnName`, their properties `ColumnName.Property`, methods SomeMethod(...) and expressions like `3 + 1 + SomeMethod(..)`. You are allowed to use a method result as a parameter of other method unless the type returned by method call match outer method definition. To combine conditions you can use `and` and `or` syntax. 
 
 ### Group by and Having operators
 
