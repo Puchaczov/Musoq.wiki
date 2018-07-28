@@ -1,6 +1,8 @@
-### Important notes to read
+### Initial assumption
 
-I implicitly assumes that you knows basics of SQL. If you're not familiar with it, please read about it for example at [w3schools.com](https://www.w3schools.com/sql/default.asp), then come back here. This description won't be so detailed so you will need to assume some basics from SQL.
+I implicitly assumes you know basics of SQL. If you're not familiar with it, please read about it for example at [w3schools.com](https://www.w3schools.com/sql/default.asp), then come back here. This description won't be so detailed to explain how to use SQL in general.
+
+### Important notes to read
 
 1. Until this document is not saying different, you can assume that every feature not listed here repeats SQL behavior.
 2. Column names and methods **are case sensitive**
@@ -48,6 +50,8 @@ You can see two types of different `from` form clauses. The first one is `from #
 
 This clause allows you to filter expressions to get only rows that match conditions. Here, you can use columns `ColumnName`, their properties `ColumnName.Property`, methods SomeMethod(...) and expressions like `3 + 1 + SomeMethod(..)`. You are allowed to use a method result as a parameter of other method unless the type returned by method call match outer method definition. To combine conditions you can use `and` and `or` syntax. 
 
+`... where ColumnName = 'something' and SomeMethod(DifferentColumnName) > 7 ... `
+
 ### Group by and Having operators
 
 Group by operator allows you to define columns or expressions accord with your rows will be grouped. You can define multiple groups. While grouping, your select clause **should only** contains grouping expressions or column names or aggregation methods. Using non aggregation methods are also allowed. Columns that aren't part of grouping operator are not allowed. 
@@ -56,7 +60,19 @@ Group by operator allows you to define columns or expressions accord with your r
 
 You can compute aggregation for parent groups by placing amount of groups you would like to skip as a parameter of a method. For example, when your query groups by `Country` and `City` and you are summing it's population `Sum(Population)`, then you would like to sum population for overall country at the same time. If so, then you should add also `Sum(1, Population)` which will computes the sum only for `Country` without taking account different cities across the country. You can combine this across a single **select** clause.
 
+#### Aggregation Methods
+
+You can use methods like `Sum`, `SumIncome`, `SumOutcome`, `Count`, `AggregateValue` and others to perform values aggregations on rows belonging to specific group. Broadly speaking, the rules from the SQL applies here so after you use `group by ColumnName`, then only what your `select` can return is `ColumnName` and aggregated values like `Sum(SomeColumn)`. Please, note that `*` operator in aggregation operators are not supported.
+
+`select ColumnName, Count(ColumnName) from #schema.method() group by ColumnName`
+
+You can also group by values affected by some method. The only rule here is to repeat this part in your `select` clause (if you need it) bothly as a group indicator and as a grouping value. This is how it looks like
+
+`select SomeMethod(ColumnName), Sum(SomeMethod(ColumnName)) from #schema.method() group by SomeMethod(ColumnName)`
+
 ### CTE
+
+
 
 ### Usefull language specific features
 
