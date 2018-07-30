@@ -66,19 +66,19 @@ You can use methods like `Sum`, `SumIncome`, `SumOutcome`, `Count`, `AggregateVa
 
 `select ColumnName, Count(ColumnName) from #schema.method() group by ColumnName`
 
-You can also group by values affected by some method. The only rule here is to repeat this part in your `select` clause (if you need it) bothly as a group indicator and as a grouping value. This is how it looks like
+You can also group by values affected by some method. The only rule here is to repeat this part in your `select` clause (if you need it) bothly as a group indicator and as a grouping value. This is how it should looks like
 
 `select SomeMethod(ColumnName), Sum(SomeMethod(ColumnName)) from #schema.method() group by SomeMethod(ColumnName)`
 
 ### CTE
 
-
+A common table expression is an expression that you can think of as it creates temporary named result set. Effectively clause `with TempResultSetName as (... Inner Query ...) Outer Query` calculates `Inner Query` and store it in scope of `Outer Query` to being able to use it here. Temporary result set can also be used as a source of another table expression. Please, note that **recursive cte** are not supported.
 
 ### Usefull language specific features
 
-1. Complex object accessing
-2. Like / not like operators
-3. RLike / not rlike operators
+1. Complex object accessing - Is a feature you can use while you're column is of complex type. Use the query syntax `ColumnName.SomeProperty` to get value of `SomeProperty` from `ColumnName` object. `ColumnName` type must contain `SomeProperty` property. In case it does have valid property, column become of type that `SomeProperty` is. You can use chained call syntax like `ColumnName.SomeProperty.DifferentProperty`. Also, you are allowed to get values from arrays with following syntax `ColumnName.Prop[0]`. 
+2. Like / not like operators - You can use this operators to look for some specific patterns in query. You can use both, `%` and `_` syntax to find values matches your pattern.
+3. RLike / not rlike operators - It is the same operator as `like` operator but instead of using wildcard, specify regular expression here.
 4. Contains operator
 5. In operator
 6. Is null / is not null operators
