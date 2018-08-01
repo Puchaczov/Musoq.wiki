@@ -79,11 +79,18 @@ A common table expression is an expression that you can think of as it creates t
 1. Complex object accessing - Is a feature you can use while you're column is of complex type. Use the query syntax `ColumnName.SomeProperty` to get value of `SomeProperty` from `ColumnName` object. `ColumnName` type must contain `SomeProperty` property. In case it does have valid property, column become of type that `SomeProperty` is. You can use chained call syntax like `ColumnName.SomeProperty.DifferentProperty`. Also, you are allowed to get values from arrays with following syntax `ColumnName.Prop[0]`. 
 2. Like / not like operators - You can use this operators to look for some specific patterns in query. You can use both, `%` and `_` syntax to find values matches your pattern.
 3. RLike / not rlike operators - It is the same operator as `like` operator but instead of using wildcard, specify regular expression here.
-4. Contains operator
-5. In operator
-6. Is null / is not null operators
+4. Contains operator - this operator is working like `in` operator currently.
+5. In operator - this operator is usefull when you have to access your column and multiple values are considered as valid. It looks like `ColumnName in ('abc', 'cda')`
+6. Is null / is not null operators - Use this operator to check whetever your column is null. You can use it bothly for values or expressed by reference columns. Please note that using it for values don't have sense and in fact, evaluator will get rid of such check. Usage is like `ColumnName is null` or `ColumnName is not null`
 
 ### Set operators
+
+Set operators are a bit different for **Musoq** than for operators used in DBMS. Those compares each other rows and calculates the score for the whole query. For **Musoq**, you have to specify which columns will take part in comparsion which looks like `query1 union all (Column1, Column2, ...) query2`. Columns must have the same name and order. If you would like to use different columns for comparsion, then you must alias such column to align it's name. This is how it should looks like `select Column from #schema.method() union all (Column) select Column2 as Column from #schema.method()` You musn't mix types returned by columns and count of returned values for both columns must be the same.
+
+1. Union all
+2. Union
+3. Except
+4. Intersect   
 
 ### Joins support
 
