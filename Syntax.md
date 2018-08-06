@@ -87,12 +87,14 @@ A common table expression is an expression that you can think of as it creates t
 
 Set operators are a bit different for **Musoq** than for operators used in DBMS. Those compares each other rows and calculates the score for the whole query. For **Musoq**, you have to specify which columns will take part in comparsion which looks like `query1 union all (Column1, Column2, ...) query2`. Columns must have the same name and order. If you would like to use different columns for comparsion, then you must alias such column to align it's name. This is how it should looks like `select Column from #schema.method() union all (Column) select Column2 as Column from #schema.method()` You musn't mix types returned by columns and count of returned values for both columns must be the same.
 
-1. Union all
-2. Union
-3. Except
-4. Intersect   
+1. Union all - Combine the result sets without taking an account of possible duplicates.
+2. Union - Combine the result sets and get rid of duplicated rows by selecting the first one.
+3. Except - Return distinct rows from the left query that doesn't appear in the right query.
+4. Intersect - Get only those rows that are both in left and right queries.
 
 ### Joins support
+
+
 
 ### How do I know what parametrs can I pass to my source?
 
