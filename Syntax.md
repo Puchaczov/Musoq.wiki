@@ -8,7 +8,7 @@ I implicitly assumes you know basics of SQL. If you're not familiar with it, ple
 2. Column names and methods **are case sensitive**
 3. Keywords are not case sensitive.
 4. **Queries are strongly typed. Types must much.**
-5. From clause for join syntax **must be aliased**. You must reference specific join table by using this alias.
+5. From clause for join syntax **must be aliased** for parametrizable source. You must reference specific join table by using this alias.
 6. Every first call of a script will be much slower than consecutive calls. This overhead occurs due to SQL -> C# translation and compilation. 
 
 ### Select clause
@@ -94,9 +94,11 @@ Set operators are a bit different for **Musoq** than for operators used in DBMS.
 
 ### Joins support
 
-
+Right now, the only supported operator is inner join. It's syntax is followed `...from #schema.method(...) a inner join #schema.method() b on a.SomeColumn = b.SomeOtherColumn`. Parametrizable source (ie. `#schema.method()`) must be aliased, In memory doesn't have to.
 
 ### How do I know what parametrs can I pass to my source?
+
+I am currently trying to choose what syntax would be the most appropriate.
 
 ### How do I know what columns can I use?
 
